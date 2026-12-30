@@ -6,10 +6,29 @@
 
 <h1 align="center">🧠 Memory</h1>
 
+Give a chat assistant a short set of current notes and a searchable local history. This keeps a standing preference available while letting you look up details from earlier work on demand.
+
+## How can a chat remember an old decision?
+
+The example saves three notes about a launch, a retrospective and billing. Ask “When did the launch ship?” and the first match says the release shipped on the 14th. The billing update stays available for a later question.
+
+- **Keep preferences current** — Update the preferred answer length in the core notes. The next time your app builds the prompt, it can include that preference.
+- **Recover project history** — Save dated milestones as they happen, then search for the launch or review you need when preparing a handoff.
+
+> [!TIP]
+> Run `node examples/demo.cjs` in a fresh copy. Compare the standing notes under `memoryPrompt()` with the archive entry under `top hit`.
+
+The demo writes sample notes under `data/` by default and can replace an existing core entry. Keep a separate data folder for real conversations.
+
+<details>
+<summary><strong>Technical overview</strong></summary>
+
 <p align="center">
   <b>A tiny, dependency-free memory layer for LLM agents — self-editing core blocks + an append-only archive, with pluggable smart recall.</b><br>
   <sub>Give your agent a memory that survives every session without a vector database, an embedder, or a server. Memory keeps two things on disk: self-editing core blocks that are always in context (persona, the human, working notes), and an append-only archival log you can recall from. Recall runs a fast keyword/recency prefilter and — if you plug one in — hands the candidates to any LLM to rerank and answer. No reranker? It degrades to keyword recall and never throws. Node and Python twins share the exact same files.</sub>
 </p>
+
+</details>
 
 <p align="center">
 <img src="https://img.shields.io/badge/license-MIT-7C6CF5" alt="MIT">
