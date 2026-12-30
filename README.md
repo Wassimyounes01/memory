@@ -20,6 +20,18 @@ The example saves three notes about a launch, a retrospective and billing. Ask �
 
 The demo writes sample notes under `data/` by default and can replace an existing core entry. Keep a separate data folder for real conversations.
 
+## Keep a writing preference while looking up a one-time exception
+
+Pasting last month’s newsletter into every conversation repeats a lot of material and may make a one-time exception look like the permanent house style.
+
+**Worked example** — Store “Use short paragraphs” in the core notes. Archive a separate entry stating that the winter issue included a puzzle insert. Build the next prompt with `memoryPrompt()` and check that the style rule appears without the archived exception. When the editor asks about the insert, call `recall` with “winter puzzle insert” and inspect the matching note.
+
+**What you gain** — The assistant can receive a stable writing rule on each request while the editor retrieves past exceptions only when relevant.
+
+**When to keep it simple** — A saved instruction is enough for a single preference. Your app must supply the notes and decide which search results are trustworthy.
+
+[Compare related tools](../../../genesis-suite/blob/codex/initial-release/TOOLS.md) · [Test against your current workflow](../../../genesis-suite/blob/codex/initial-release/WORKFLOWS.md)
+
 <details>
 <summary><strong>Technical overview</strong></summary>
 
